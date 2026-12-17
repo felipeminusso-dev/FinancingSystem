@@ -1,80 +1,65 @@
 # Sistema de Financiamento Imobiliário
 
-Projeto desenvolvido na disciplina de **Programação Orientada a Objetos** aplicando os principais conceitos do paradigma: herança, polimorfismo e encapsulamento.
+Aplicação de console em Java que simula financiamentos imobiliários para três tipos de imóvel — casa, apartamento e terreno — aplicando os conceitos fundamentais de Programação Orientada a Objetos.
 
-O sistema simula financiamentos de diferentes tipos de imóveis, calculando parcelas mensais e o total pago ao final do contrato com base em regras de negócio específicas para cada tipo.
+## Conceitos aplicados
 
----
+- **Herança**: classe base abstrata `Financiamento` estendida por `Casa`, `Apartamento` e `Terreno`
+- **Polimorfismo**: cada tipo de imóvel sobrescreve o cálculo da parcela mensal com sua própria regra
+- **Encapsulamento**: atributos protegidos com acesso controlado via getters e construtores
+- **Validação de entrada**: leitura segura do usuário com tratamento de exceções (`InputMismatchException`) e faixas de valor
+- **Formatação**: exibição dos resultados com `DecimalFormat` e `NumberFormat` em moeda brasileira (R$)
 
-## Funcionalidades
+## Regras de cálculo por tipo
 
-- Entrada de dados pelo usuário com validação (valor, prazo e taxa de juros)
-- Cálculo de parcela mensal e total do financiamento por tipo de imóvel
-- Suporte a três tipos de imóvel: Casa, Apartamento e Terreno
-- Listagem consolidada com soma total dos imóveis e dos financiamentos
-- Armazenamento em ArrayList polimórfico
-
----
-
-## Regras de negócio
-
-| Tipo        | Regra de cálculo                                                            |
-|-------------|-----------------------------------------------------------------------------|
-| Casa        | Parcela padrão com juros + R$ 240,00 de seguro obrigatório                  |
-| Apartamento | Total = valor × (1 + taxa anual × prazo em anos); parcela = total ÷ meses  |
-| Terreno     | Parcela padrão com juros + acréscimo de 2% (risco de inadimplência)         |
-
----
-
-## Conceitos de POO aplicados
-
-- **Herança**: `Casa`, `Apartamento` e `Terreno` estendem a classe `Financiamento`
-- **Polimorfismo**: cada subclasse sobrescreve `calcularPagamentoMensal()` com sua regra própria
-- **Encapsulamento**: atributos `protected` com métodos getters
-- **ArrayList polimórfico**: todos os tipos armazenados em `List<Financiamento>`
-
----
+| Tipo | Regra da parcela mensal |
+|------|------------------------|
+| Casa | `(valor / (prazo × 12)) + R$ 80` de seguro obrigatório, com validação que impede a parcela de ultrapassar o dobro do valor sem seguro |
+| Apartamento | Juros anuais distribuídos mensalmente: `((valor × taxa) / 12 + valor / prazo) / 12` |
+| Terreno | Parcela padrão acrescida de 2% |
 
 ## Estrutura do projeto
 
 ```
-src/
-├── main/
-│   └── Main.java               # Ponto de entrada, lista de financiamentos
-├── modelo/
-│   ├── Financiamento.java      # Classe base com cálculo padrão
-│   ├── Casa.java               # Sobrescreve parcela com seguro obrigatório
-│   ├── Apartamento.java        # Cálculo alternativo de total e parcela
-│   └── Terreno.java            # Sobrescreve parcela com acréscimo de 2%
-└── util/
-    └── InterfaceUsuario.java   # Leitura e validação de entrada do usuário
+main/
+└── Main.java               # Ponto de entrada, lista de financiamentos
+modelo/
+├── Financiamento.java      # Classe base com cálculo padrão
+├── Casa.java               # Sobrescreve parcela com seguro obrigatório
+├── Apartamento.java        # Cálculo alternativo de total e parcela
+└── Terreno.java            # Sobrescreve parcela com acréscimo de 2%
+util/
+└── InterfaceUsuario.java   # Leitura e validação de entrada do usuário
 ```
-
----
 
 ## Como executar
 
-1. Clone o repositório:
+Requer **JDK 17** ou superior.
+
 ```bash
-git clone https://github.com/seu-usuario/FinancingSystemJava.git
+git clone https://github.com/felipeminusso-dev/FinancingSystem.git
+cd FinancingSystem
+javac main/Main.java modelo/*.java util/*.java
+java main.Main
 ```
 
-2. Abra no IntelliJ IDEA
+O programa solicita, para cada um dos 5 financiamentos pré-configurados, o valor do imóvel, o prazo em anos e a taxa de juros anual, e ao final exibe o total de cada financiamento e a soma geral.
 
-3. Execute a classe `Main.java`
+## Exemplo de saída
 
-4. Informe os dados do primeiro financiamento quando solicitado
-
----
+```
+O valor total do financiamento 1 é de R$ 312.400,00 com parcela mensal de R$ 1.301,67.
+O valor total do financiamento 2 é de R$ 287.650,00 com parcela mensal de R$ 1.198,54.
+...
+O valor total de todos os imóveis é de R$ 1.845.230,00
+O valor total de todos os financiamentos é de R$ 2.391.480,00
+```
 
 ## Tecnologias
 
 - Java 17+
-- IntelliJ IDEA
-- Git / GitHub
+- Programação Orientada a Objetos
 
 ---
 
-## Sobre
-
-Projeto acadêmico do 1º semestre — disciplina de Programação Orientada a Objetos.
+Projeto acadêmico do 1º semestre de Análise e Desenvolvimento de Sistemas — PUCPR.
